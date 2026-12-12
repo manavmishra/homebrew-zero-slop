@@ -1,8 +1,8 @@
 class ZeroSlop < Formula
   desc "Edit drafts through MCP, score writing locally, and install the skill"
   homepage "https://zero-slop.ai"
-  url "https://registry.npmjs.org/zero-slop/-/zero-slop-2.12.43.tgz"
-  sha256 "b843e79915c7e2efed6778556bd19c6f9dd9501adbaca78780661c339264e0e0"
+  url "https://registry.npmjs.org/zero-slop/-/zero-slop-2.12.46.tgz"
+  sha256 "6052faa2e114f71ef8ea339ae34dc11c1df15004a3b6a69576ed1c582ab62fe6"
   license "MIT"
 
   depends_on "node"
