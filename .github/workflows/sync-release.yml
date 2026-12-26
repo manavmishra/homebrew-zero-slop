@@ -58,7 +58,7 @@ jobs:
           RELEASE_SHA: ${{ steps.release.outputs.sha }}
         run: |
           set -euo pipefail
-          python3 source/.github/scripts/publication_guard.py --tag "$RELEASE_TAG" --sha "$RELEASE_SHA"
+          python3 .github/scripts/retry-publication-guard.py "$RELEASE_TAG" "$RELEASE_SHA"
           version="${RELEASE_TAG#v}"
           test "$(npm view "zero-slop@$version" gitHead)" = "$RELEASE_SHA"
           node source/distribution/homebrew/prepare-formula.mjs "$RUNNER_TEMP/zero-slop-next.rb"
@@ -123,7 +123,7 @@ jobs:
           set -euo pipefail
           tap_path="$(brew --repo manavmishra/zero-slop)"
           cmp Formula/zero-slop.rb "$tap_path/Formula/zero-slop.rb"
-          python3 source/.github/scripts/publication_guard.py --tag "$RELEASE_TAG" --sha "$RELEASE_SHA"
+          python3 .github/scripts/retry-publication-guard.py "$RELEASE_TAG" "$RELEASE_SHA"
           test "$(gh api repos/manavmishra/ZeroSlop/releases/latest --jq .tag_name)" = "$RELEASE_TAG"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
